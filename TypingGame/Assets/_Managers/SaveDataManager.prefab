@@ -41,7 +41,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 3689624554307603973}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 01c98e198d3956f4bb179c18310947ca, type: 3}
+  m_Script: {fileID: 11500000, guid: 26272b8da0ef362428f1cc0fd66bfa0b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   _maxHighScoreEntriesPerLevel: 5

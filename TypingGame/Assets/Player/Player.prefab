@@ -54,7 +54,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 1519974200481320370}
   m_Enabled: 0
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
+  m_Script: {fileID: 11500000, guid: db28d26affbe0aa49b571296de9cf23c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
@@ -120,7 +120,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 1681961888082524398}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 073797afb82c5a1438f328866b10b3f0, type: 3}
+  m_Script: {fileID: 11500000, guid: db28d26affbe0aa49b571296de9cf23c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   m_ComponentVersion: 1
@@ -5228,7 +5228,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 5174265362219546210}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d199490a83bb2b844b9695cbf13b01ef, type: 3}
+  m_Script: {fileID: 11500000, guid: db28d26affbe0aa49b571296de9cf23c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   m_Navigation:
@@ -5296,7 +5296,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 5174265362219546210}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c943574d43bdcfa4685b61e08c9729c2, type: 3}
+  m_Script: {fileID: 11500000, guid: db28d26affbe0aa49b571296de9cf23c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   _playerAttackPrefab: {fileID: 2595632531808501596, guid: 49861bf7af90bf74d84ca883c9d186a2, type: 3}
@@ -5309,7 +5309,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 5174265362219546210}
   m_Enabled: 0
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: efb07678075c2bf478b32540f8147fdd, type: 3}
+  m_Script: {fileID: 11500000, guid: 64c5105db056d5d4f8b6411250e540ef, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   _playerGoalPointerPrefab: {fileID: 3293301057983590258, guid: 6ecff0abc71f09b428a770ca732b12d0, type: 3}

@@ -61,7 +61,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 103798214676795406}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 40719202b4bac124aafb90e79e1b78e1, type: 3}
+  m_Script: {fileID: 11500000, guid: 50c4532e184cfd148adeda887dd84915, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   _fader: {fileID: 5457150287109287014}
@@ -580,7 +580,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 3069435588446325943}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 05ba4e0d66a39e44ab2686d524a06140, type: 3}
+  m_Script: {fileID: 11500000, guid: c4a35b455c844ed488e51c1bbc459bba, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!1 &3664268412758086776
@@ -634,7 +634,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 3664268412758086776}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ccce6e57c4ea4bc44b95d1b642e66408, type: 3}
+  m_Script: {fileID: 11500000, guid: c4a35b455c844ed488e51c1bbc459bba, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   _screenSpaceCanvasScaler: {fileID: 5156877882020553345}
@@ -709,7 +709,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 4988425086113726656}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ccce6e57c4ea4bc44b95d1b642e66408, type: 3}
+  m_Script: {fileID: 11500000, guid: c4a35b455c844ed488e51c1bbc459bba, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   _screenSpaceCanvasScaler: {fileID: 5156877882020553345}
@@ -855,7 +855,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 6229698722294643242}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ccce6e57c4ea4bc44b95d1b642e66408, type: 3}
+  m_Script: {fileID: 11500000, guid: c4a35b455c844ed488e51c1bbc459bba, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   _screenSpaceCanvasScaler: {fileID: 5156877882020553345}
@@ -1317,7 +1317,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 9115753683079912032}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8db21da898d7e554cbadbe9fccf73794, type: 3}
+  m_Script: {fileID: 11500000, guid: c4a35b455c844ed488e51c1bbc459bba, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!1 &9171865158548240024

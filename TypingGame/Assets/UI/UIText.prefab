@@ -144,7 +144,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 4492020462231911371}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4fdb7da1600d3004eb7b5df6b671582f, type: 3}
+  m_Script: {fileID: 11500000, guid: 86a2026fc82bcc14eba5eda0ef876eb0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   _screenSpaceCanvasScaler: {fileID: 0}

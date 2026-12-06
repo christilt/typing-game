@@ -46,7 +46,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 646920948655087419}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ccce6e57c4ea4bc44b95d1b642e66408, type: 3}
+  m_Script: {fileID: 11500000, guid: c4a35b455c844ed488e51c1bbc459bba, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   _screenSpaceCanvasScaler: {fileID: 0}
@@ -99,7 +99,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 1996349143471039953}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ccce6e57c4ea4bc44b95d1b642e66408, type: 3}
+  m_Script: {fileID: 11500000, guid: c4a35b455c844ed488e51c1bbc459bba, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   _screenSpaceCanvasScaler: {fileID: 0}
@@ -335,7 +335,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 5526166256258764789}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 40719202b4bac124aafb90e79e1b78e1, type: 3}
+  m_Script: {fileID: 11500000, guid: 50c4532e184cfd148adeda887dd84915, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   _fader: {fileID: 0}
