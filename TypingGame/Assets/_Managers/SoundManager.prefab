@@ -41,7 +41,7 @@ AudioSource:
   m_GameObject: {fileID: 159023429104326437}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: -1542910456305537584, guid: 1be5ebbab7d562843b5c18c3828620da, type: 2}
+  OutputAudioMixerGroup: {fileID: -1542910456305537584, guid: 4d5b598282a33dd43a33e1be4873938c, type: 2}
   m_audioClip: {fileID: 0}
   m_PlayOnAwake: 0
   m_Volume: 1
@@ -169,7 +169,7 @@ AudioSource:
   m_GameObject: {fileID: 7709203047082648208}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 4924408648923963135, guid: 1be5ebbab7d562843b5c18c3828620da, type: 2}
+  OutputAudioMixerGroup: {fileID: 4924408648923963135, guid: 4d5b598282a33dd43a33e1be4873938c, type: 2}
   m_audioClip: {fileID: 0}
   m_PlayOnAwake: 0
   m_Volume: 1
@@ -299,27 +299,27 @@ MonoBehaviour:
   m_GameObject: {fileID: 8880995152169300084}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e64f291ee3283d440a986ddaed686e0b, type: 3}
+  m_Script: {fileID: 11500000, guid: 77e63eb90fa5f4a41bb6f1b427bd088a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   _sfxSourceGlobal: {fileID: 1100236699656926943}
   _musicSourceGlobal: {fileID: 3844599684100570001}
-  _soundEffectAchievement: {fileID: 8300000, guid: e94f041f1f129de4d9033207996b722e, type: 3}
-  _soundEffectCollectGoal: {fileID: 8300000, guid: 8455c82c5867e3d419d9ba1deb5b5ad3, type: 3}
-  _soundEffectGameStart: {fileID: 8300000, guid: 32359d4a8b820a84bb818776cae0b1c5, type: 3}
-  _soundEffectLevelComplete: {fileID: 8300000, guid: e1ebf5a01f0fef845952eebb5ce9f246, type: 3}
-  _soundEffectMenuBack: {fileID: 8300000, guid: 3a38b57ceebadbe44ab28afc032c9ffe, type: 3}
-  _soundEffectMenuComplete: {fileID: 8300000, guid: 32359d4a8b820a84bb818776cae0b1c5, type: 3}
-  _soundEffectMenuMove: {fileID: 8300000, guid: 56af7d2921c7fe349b96fa2d27ef6ef9, type: 3}
-  _soundEffectPlayerAttack: {fileID: 8300000, guid: 55cf734d37ac5c3489af9ab9a0c9661c, type: 3}
-  _soundEffectPlayerExplode: {fileID: 8300000, guid: 54e632e0bf4f38643a1e88916045b3c6, type: 3}
-  _soundEffectStatusEffectKillsEnemies: {fileID: 8300000, guid: 55cf734d37ac5c3489af9ab9a0c9661c, type: 3}
-  _soundEffectStatusEffectNegative: {fileID: 8300000, guid: 54e632e0bf4f38643a1e88916045b3c6, type: 3}
-  _soundEffectStatusEffectPositive: {fileID: 8300000, guid: f3817c697558f434db75826f0e03c2ee, type: 3}
-  _soundEffectTypeHit: {fileID: 8300000, guid: 56af7d2921c7fe349b96fa2d27ef6ef9, type: 3}
-  _soundEffectTypeMiss: {fileID: 8300000, guid: 3a38b57ceebadbe44ab28afc032c9ffe, type: 3}
+  _soundEffectAchievement: {fileID: 8300000, guid: c28af810be55e6e4f82dc9aa72495707, type: 3}
+  _soundEffectCollectGoal: {fileID: 8300000, guid: f51ef4e715f164444851dc747bee0a48, type: 3}
+  _soundEffectGameStart: {fileID: 8300000, guid: 05ef75f7ddd1e834689bb51d2afb391c, type: 3}
+  _soundEffectLevelComplete: {fileID: 8300000, guid: 6b3b2bc9e77811648a214ef49596cefa, type: 3}
+  _soundEffectMenuBack: {fileID: 8300000, guid: 6ddc01e6b0549ac40b1437813915dbd3, type: 3}
+  _soundEffectMenuComplete: {fileID: 8300000, guid: 6ddc01e6b0549ac40b1437813915dbd3, type: 3}
+  _soundEffectMenuMove: {fileID: 8300000, guid: 6ddc01e6b0549ac40b1437813915dbd3, type: 3}
+  _soundEffectPlayerAttack: {fileID: 8300000, guid: 5497fa9e4456cb44988dd3f69b047f48, type: 3}
+  _soundEffectPlayerExplode: {fileID: 8300000, guid: caa9da2fc06de1b46abb04d891adef8e, type: 3}
+  _soundEffectStatusEffectKillsEnemies: {fileID: 8300000, guid: 5497fa9e4456cb44988dd3f69b047f48, type: 3}
+  _soundEffectStatusEffectNegative: {fileID: 8300000, guid: caa9da2fc06de1b46abb04d891adef8e, type: 3}
+  _soundEffectStatusEffectPositive: {fileID: 8300000, guid: 8fd4374029f18764a97b4e32d201e350, type: 3}
+  _soundEffectTypeHit: {fileID: 8300000, guid: c995168b82877314bb059a3f6955582b, type: 3}
+  _soundEffectTypeMiss: {fileID: 8300000, guid: 68bc8ec9ab1848b4989a52066a5b2ba7, type: 3}
   _musicInGame:
-  - {fileID: 8300000, guid: 6226ea6d47078214eab2e1d4d096711a, type: 3}
-  - {fileID: 8300000, guid: 843d591f0d5e11043a262b45cd5c9545, type: 3}
-  - {fileID: 8300000, guid: c54397c29a3595d468753c7e2923aff6, type: 3}
-  _musicFadeDuration: 0.75
+  - {fileID: 8300000, guid: 7da9e177f63b2114185831e742a5bf93, type: 3}
+  - {fileID: 8300000, guid: abc771bc812f19b4e82964acc610a485, type: 3}
+  - {fileID: 8300000, guid: 2fae3d18468af3740a9af6432dee4528, type: 3}
+  _musicFadeDuration: 1.5

@@ -155,7 +155,7 @@ SpriteRenderer:
   m_SortingLayerID: -260757513
   m_SortingLayer: 4
   m_SortingOrder: 0
-  m_Sprite: {fileID: 21300000, guid: 1815f19ef8cad95479f8c585c91b4e0c, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 9b9c0891f7bbaa246b351cbb658dea24, type: 3}
   m_Color: {r: 1, g: 0, b: 0, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -209,8 +209,8 @@ MonoBehaviour:
   m_GameObject: {fileID: 2759244938812492180}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2e466f4ffec111c489c3643b13157494, type: 3}
+  m_Script: {fileID: 11500000, guid: f080ea24e51ee6c4ea9501d3b845775d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   _spriteRenderer: {fileID: 8608197060841812126}
-  _fadeDuration: 0
+  _fadeDuration: 1.5
