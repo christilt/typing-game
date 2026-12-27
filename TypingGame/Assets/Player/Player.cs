@@ -1,4 +1,4 @@
-using Cinemachine;
+
 using System;
 using UnityEngine;
 
@@ -77,7 +77,7 @@ public class Player : Singleton<Player>
 
     public Vector2 Centre => _visual.transform.position;
 
-    public void SetAsFollow(CinemachineVirtualCamera camera) => camera.Follow = _visual.transform;
+    public void SetAsFollow(Unity.Cinemachine.CinemachineVirtualCamera camera) => camera.Follow = _visual.transform;
 
     public void BecomeInvincible() => TryChangeState(PlayerState.Invincible);
 

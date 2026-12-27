@@ -1,10 +1,10 @@
-﻿using Cinemachine;
+﻿
 using UnityEngine;
 
-[RequireComponent(typeof(CinemachineVirtualCamera))]
+[RequireComponent(typeof(Unity.Cinemachine.CinemachineVirtualCamera))]
 public class VCameraFollowPlayer : MonoBehaviour
 {
-    public CinemachineVirtualCamera Camera { get; private set; }
+    public Unity.Cinemachine.CinemachineVirtualCamera Camera { get; private set; }
 
     private void Start()
     {
@@ -13,6 +13,6 @@ public class VCameraFollowPlayer : MonoBehaviour
 
     private void Awake()
     {
-        Camera = GetComponent<CinemachineVirtualCamera>();
+        Camera = GetComponent<Unity.Cinemachine.CinemachineVirtualCamera>();
     }
 }
