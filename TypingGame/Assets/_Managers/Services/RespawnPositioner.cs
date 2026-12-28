@@ -14,7 +14,7 @@ public class RespawnPositioner : MonoBehaviour, ILoadsSlowly
 
     private readonly HashSet<AllowedPosition> _allowedPositions = new();
     private readonly HashSet<Vector3> _allowedPositionsTaken = new();
-    private readonly Dictionary<int, Vector3> _reservedPositions = new();
+    private readonly Dictionary<EntityId, Vector3> _reservedPositions = new();
 
     private void Start()
     {
@@ -37,7 +37,7 @@ public class RespawnPositioner : MonoBehaviour, ILoadsSlowly
     {
         if (unit.HasBoundary)
         {
-            _reservedPositions.Add(unit.transform.GetInstanceID(), unit.transform.position);
+            _reservedPositions.Add(unit.transform.GetEntityId(), unit.transform.position);
             return;
         }
 
@@ -48,16 +48,16 @@ public class RespawnPositioner : MonoBehaviour, ILoadsSlowly
     {
         if (unit.HasBoundary)
         {
-            _reservedPositions.Remove(unit.transform.GetInstanceID());
+            _reservedPositions.Remove(unit.transform.GetEntityId());
             return;
         }
     }
 
     public Vector3 GetRespawnPosition(Unit unit, RespawnMode mode)
     {
-        if (unit.HasBoundary && _reservedPositions.ContainsKey(unit.transform.GetInstanceID()))
+        if (unit.HasBoundary && _reservedPositions.ContainsKey(unit.transform.GetEntityId()))
         {
-            return _reservedPositions[unit.transform.GetInstanceID()];
+            return _reservedPositions[unit.transform.GetEntityId()];
         }
 
         lock (_respawnPositionsTakenLock) // Ensure respawn positions taken synchronously within the same frame

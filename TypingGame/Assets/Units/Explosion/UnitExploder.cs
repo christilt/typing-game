@@ -4,7 +4,7 @@ using UnityEngine;
 public class UnitExploder : MonoBehaviour, ILoadsSlowly
 {
     [SerializeField] private SpriteRenderer _partPrefabSpriteRenderer;
-    private int _explosionPartPoolsKey;
+    private EntityId _explosionPartPoolsKey;
 
     private Sprite _partPrefabSprite;
 

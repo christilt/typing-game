@@ -1,4 +1,6 @@
-﻿public interface IHasId
+﻿using UnityEngine;
+
+public interface IHasId
 {
-    int Id { get; }
+    EntityId Id { get; }
 }

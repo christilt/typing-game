@@ -4,7 +4,7 @@ public class CollectableIsGoal : CollectableEffect, ICollectableGoal
 {
     protected virtual void Awake()
     {
-        Id = transform.GetInstanceID();
+        Id = transform.GetEntityId();
     }
 
     protected virtual void Start()
@@ -12,7 +12,7 @@ public class CollectableIsGoal : CollectableEffect, ICollectableGoal
         GoalManager.Instance.TryRegister(this);
     }
 
-    public int Id { get; protected set; }
+    public EntityId Id { get; protected set; }
     public bool IsCompleted { get; private set; } 
 
     public override void ManagerApplyEffect()

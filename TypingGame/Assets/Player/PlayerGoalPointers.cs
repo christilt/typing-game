@@ -14,8 +14,8 @@ public class PlayerGoalPointers : MonoBehaviour
     [SerializeField] private float _radius;
     [SerializeField] private float _minDistance;
 
-    private Dictionary<int, Collectable> _targetsById;
-    private Dictionary<int, PlayerGoalPointer> _goalPointersByTargetId;
+    private Dictionary<EntityId, Collectable> _targetsById;
+    private Dictionary<EntityId, PlayerGoalPointer> _goalPointersByTargetId;
     private Boundary _boundaryFurthest;
     private Boundary _boundaryNewest;
     private HashSet<Boundary> _boundariesEntered;
@@ -122,7 +122,7 @@ public class PlayerGoalPointers : MonoBehaviour
 
     private Vector3 CentreOf(Vector3 position) => position + _centreOffset;
 
-    private Dictionary<int, Collectable> GetTargetsById()
+    private Dictionary<EntityId, Collectable> GetTargetsById()
     {
         var scene = SceneManager.GetSceneByName(LevelSettingsManager.Instance.LevelSettings.SceneName);
         return scene.GetRootGameObjects()
@@ -131,6 +131,6 @@ public class PlayerGoalPointers : MonoBehaviour
                  .Where(c => c.Effects.OfType<CollectableIsGoal>()
                                       .Any(c => !c.IsCompleted)))
             .Where(c => _boundariesPassed.Any(b => b.Collider.bounds.Contains(c.transform.position)))
-            .ToDictionary(x => x.transform.GetInstanceID(), x => x);
+            .ToDictionary(x => x.transform.GetEntityId(), x => x);
     }
 }

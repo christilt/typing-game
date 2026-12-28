@@ -14,7 +14,7 @@ public class UnitManager : Singleton<UnitManager>
 
     private readonly HashSet<Collectable> _collectables = new();
     private readonly HashSet<Enemy> _enemies = new();
-    private readonly Dictionary<int, Pool<UnitExplosionPart>> _explosionPartPools = new();
+    private readonly Dictionary<EntityId, Pool<UnitExplosionPart>> _explosionPartPools = new();
 
 
     protected override void Awake()
@@ -86,9 +86,9 @@ public class UnitManager : Singleton<UnitManager>
 
     // TODO: Sometimes causing things to position on top of each other.  Maybe don't allow > 0 collisions when checking for obstacles
     public Vector3 GetRespawnPosition(Unit unit, RespawnMode mode) => _respawnPositioner.GetRespawnPosition(unit, mode);
-    public bool TryRegisterExplosionParts(SpriteRenderer explosionPartSpriteRenderer, out int key, Action onComplete = null)
+    public bool TryRegisterExplosionParts(SpriteRenderer explosionPartSpriteRenderer, out EntityId key, Action onComplete = null)
     {
-        key = explosionPartSpriteRenderer.GetInstanceID();
+        key = explosionPartSpriteRenderer.GetEntityId();
         if (_explosionPartPools.ContainsKey(key))
         {
             onComplete?.Invoke();
@@ -107,7 +107,7 @@ public class UnitManager : Singleton<UnitManager>
         return true;
     }
 
-    public bool TryGetExplosionPart(int key, out UnitExplosionPart part)
+    public bool TryGetExplosionPart(EntityId key, out UnitExplosionPart part)
     {
         if (!_explosionPartPools.ContainsKey(key))
         {
@@ -120,7 +120,7 @@ public class UnitManager : Singleton<UnitManager>
         return true;
     }
 
-    public bool TryReleaseExplosionPart(int key, UnitExplosionPart part)
+    public bool TryReleaseExplosionPart(EntityId key, UnitExplosionPart part)
     {
         if (!_explosionPartPools.ContainsKey(key))
             return false;

@@ -17,13 +17,13 @@ public class VCameraWithShake : MonoBehaviour
         IEnumerator ShakeCoroutine()
         {
             var perlin = Camera.GetCinemachineComponent<Unity.Cinemachine.CinemachineBasicMultiChannelPerlin>();
-            perlin.m_AmplitudeGain = intensity;
+            perlin.AmplitudeGain = intensity;
             while (time > 0)
             {
                 time -= unscaledTime ? Time.unscaledDeltaTime : Time.deltaTime;
                 yield return null;
             }
-            perlin.m_AmplitudeGain = 0;
+            perlin.AmplitudeGain = 0;
         }
     }
 
