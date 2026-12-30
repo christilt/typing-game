@@ -9,15 +9,23 @@ public class EventSystemMouseFocusLossPreventer : Singleton<EventSystemMouseFocu
 
     private void Update()
     {
+        var eventSystem = EventSystem.current;
+        if (eventSystem == null)
+            return;
+
         // Similar to https://gamedev.stackexchange.com/a/188291
         // TODO: This is a little slow - could consider using Input system to detect mouse clicks instead?
-        if (EventSystem.current.currentSelectedGameObject != null)
+        if (eventSystem.currentSelectedGameObject != null)
         {
-            _lastSelectedObject = EventSystem.current.currentSelectedGameObject;
+            _lastSelectedObject = eventSystem.currentSelectedGameObject;
             return;
         }
 
-        if (!(Mouse.current.leftButton.wasPressedThisFrame || Mouse.current.rightButton.wasPressedThisFrame)
+        // Mouse.current is null when no mouse is present or when the application is unfocused and
+        // the Input System has disabled background devices; nothing to do in that case.
+        var mouse = Mouse.current;
+        if (mouse == null
+            || !(mouse.leftButton.wasPressedThisFrame || mouse.rightButton.wasPressedThisFrame)
             || _lastSelectedObject == null 
             || !_lastSelectedObject.activeSelf)
             return;
@@ -28,6 +36,6 @@ public class EventSystemMouseFocusLossPreventer : Singleton<EventSystemMouseFocu
 
         Debug.Log($"Focus lost due to mouse - returning focus to last selected object {_lastSelectedObject.name}");
 
-        EventSystem.current.SetSelectedGameObject(_lastSelectedObject);
+        eventSystem.SetSelectedGameObject(_lastSelectedObject);
     }
 }
