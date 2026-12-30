@@ -11,6 +11,8 @@ Unity 6 project. This file is read by coding agents. Keep it short and factual; 
 - Edit only `TypingGame/Assets`, `TypingGame/Packages`, `TypingGame/ProjectSettings`. Never edit `Library/`, `Temp/`, `Logs/`, `obj/`, `*.csproj`, `*.slnx` (generated or git-ignored).
 - Always keep `.meta` files with their assets: adding, moving or deleting a file under `Assets/` means doing the same for its `.meta` in the same change.
 - Third-party code is vendored in `Assets/_Libraries` (DOTween, TextMesh Pro) and `Assets/AstarPathfindingProject`. Do not modify it unless the task is about it.
+- `docs/gameplay.md` — gameplay primer (what the game is, controls, rules, menus, state machines, data locations). Read it before playing the game or judging whether observed behaviour is a bug.
+- `docs/playtesting.md` — how to drive and observe the game in Play Mode with `unity`/`script eval` (probes, input limits, save data, known traps). Read it before playtesting.
 
 ## Architecture notes
 
