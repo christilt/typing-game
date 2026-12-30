@@ -170,6 +170,7 @@ public class GameplayManager : Singleton<GameplayManager>
             case GameState.LevelLosing:
                 break;
             case GameState.LevelLost:
+                break;
             default:
                 throw new ArgumentOutOfRangeException(nameof(state), state, null);
         }
