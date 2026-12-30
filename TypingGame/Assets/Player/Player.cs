@@ -1,5 +1,6 @@
 
 using System;
+using System.Collections;
 using UnityEngine;
 
 //[RequireComponent(typeof(Rigidbody2D))]
@@ -221,6 +222,14 @@ public class Player : Singleton<Player>
     private void HandlePacmanExploded()
     {
         GameplayManager.Instance.PlayerExploded();
+        StartCoroutine(DeactivateAfterAnimationEvent());
+    }
+
+    // Called from an animation event: deactivating the hierarchy here tears down components (e.g. the legacy
+    // InputField) during a callback that Unity forbids destroying meshes in. Wait a frame before deactivating.
+    private IEnumerator DeactivateAfterAnimationEvent()
+    {
+        yield return null;
         gameObject.SetActive(false);
     }
 
