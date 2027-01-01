@@ -22,7 +22,7 @@ public class SequenceDirector : MonoBehaviour
 
     public void PlayerExploding()
     {
-        _sequenceCamera.VeryQuickShake(unscaledTime: true);
+        _sequenceCamera.VeryQuickShake();
     }
 
     private void PromoteCamera() => _sequenceCamera.Camera.Priority = 110;
