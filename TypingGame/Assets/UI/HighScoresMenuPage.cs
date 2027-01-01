@@ -24,6 +24,9 @@ public class HighScoresMenuPage : MenuPage
         var dimWhiteColourString = ColorUtility.ToHtmlStringRGB(dimWhite);
         var lastPlayerIinitials = SaveDataManager.Instance.LoadLastPlayerInitials();
 
+        if (_nextButton != null)
+            _nextButton.interactable = true;
+
         for (var i = 0; i < _highScoreRows.Length; i++)
         {
             var highScoreRow = _highScoreRows[i];
@@ -36,6 +39,9 @@ public class HighScoresMenuPage : MenuPage
 
     public void OnMenuHighScoreSubmit(TMP_InputField inputField)
     {
+        if (_isDisabling)
+            return;
+
         var initials = inputField.text;
         if (initials.Length < 3)
         {
@@ -49,12 +55,15 @@ public class HighScoresMenuPage : MenuPage
 
         _nextButton.interactable = true;
 
-        var nextSelectable = _orderedSelectables.Skip(1).FirstOrDefault();
-        nextSelectable?.Select();
+        if (_nextButton.gameObject.activeInHierarchy && _nextButton.IsInteractable())
+            _nextButton.Select();
     }
     private IEnumerator SelectOnNextFrame(TMP_InputField inputField)
     {
         yield return new WaitForEndOfFrame();
+        if (!isActiveAndEnabled || _isDisabling || inputField == null || !inputField.gameObject.activeInHierarchy)
+            yield break;
+
         inputField.Select();
         inputField.ActivateInputField();
     }

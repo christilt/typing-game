@@ -17,7 +17,8 @@ public class EventSystemMouseFocusLossPreventer : Singleton<EventSystemMouseFocu
         // TODO: This is a little slow - could consider using Input system to detect mouse clicks instead?
         if (eventSystem.currentSelectedGameObject != null)
         {
-            _lastSelectedObject = eventSystem.currentSelectedGameObject;
+            if (eventSystem.currentSelectedGameObject.activeInHierarchy)
+                _lastSelectedObject = eventSystem.currentSelectedGameObject;
             return;
         }
 
@@ -27,11 +28,15 @@ public class EventSystemMouseFocusLossPreventer : Singleton<EventSystemMouseFocu
         if (mouse == null
             || !(mouse.leftButton.wasPressedThisFrame || mouse.rightButton.wasPressedThisFrame)
             || _lastSelectedObject == null 
-            || !_lastSelectedObject.activeSelf)
+            || !_lastSelectedObject.activeInHierarchy)
+            return;
+
+        var pages = _lastSelectedObject.GetComponentsInParent<MenuPage>(includeInactive: true);
+        if (System.Array.Exists(pages, p => p.IsDisabling))
             return;
 
         var selectable = _lastSelectedObject.GetComponent<Selectable>();
-        if (selectable == null || !selectable.interactable)
+        if (selectable == null || !selectable.IsInteractable())
             return;
 
         Debug.Log($"Focus lost due to mouse - returning focus to last selected object {_lastSelectedObject.name}");
