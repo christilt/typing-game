@@ -105,6 +105,10 @@ events only (they cannot drive legacy `UnityEngine.Input`).
 - Pointer coordinates are Game view pixels (1920x1080 in this project; origin bottom-left). For a uGUI
   button on a Screen Space - Camera canvas, get its centre with
   `RectTransformUtility.WorldToScreenPoint(canvas.worldCamera, (RectTransform)button.transform.position)`.
+- `simulate_key --key` requires Input System key names: use `DownArrow`/`UpArrow`, not `Down`/`Up`
+  (unrecognised names error out). `simulate_pointer` on empty background prints
+  `Nothing at (x,y) receives the click; only the Input System's mouse got it`; this is expected and still
+  exercises `EventSystemMouseFocusLossPreventer` (a focus-restore log should follow).
 - Verified working end-to-end: clicking menu buttons (`new game`, `normal`, `world 1`, `level 1`), the intro
   `START` button, and the lost page `TRY AGAIN`; `simulate_key --key Enter` on the intro (submits the
   selected START); `simulate_key --key Space` during `LevelPlaying` triggers a player attack when the bar is
@@ -135,6 +139,9 @@ legacy OS text input. Options in probes:
 - **Real hardware-keyboard typing must be checked by a human** with the Editor focused. Static reasoning:
   Active Input Handling = Both, so legacy `Input.GetKey`/IMGUI events still feed `InputField`. Do not
   "verify" typing by claiming simulated keys work.
+- `runtime simulate_key` also does not edit `TMP_InputField` text (e.g. High Scores initials
+  `GameTextInput`). For menu-flow probes, set `input.text = "xyz"` and call
+  `HighScoresMenuPage.OnMenuHighScoreSubmit(input)`, or verify real typing manually.
 
 ### Direct state control (for targeted checks)
 
@@ -219,6 +226,11 @@ the high-score table for later runs. Logs at start: `GameProgress loaded from ..
 - **Player deactivated on death**: `Player.Instance` is still non-null; test `gameObject.activeInHierarchy`.
 - **Intro START label blinks** (uGUI `Selected` animation alpha loop) - cosmetic, not a disappearing-button
   bug. Camera framing in levels can crop the maze edge at the intro - normal follow-camera framing.
+- **Menu selection is transition-driven**: `MenuPage` selects its first item from the transition tween's
+  `OnComplete`, so `EventSystem.current.currentSelectedGameObject` can legitimately be null during fade-in/out
+  (~0.25-0.4 s). Wait for a non-null active selection rather than assuming synchronous selection after
+  `OpenNext`/`SetActive`. Pages are nested and buttons share names (`UIGameButton`); inspect
+  `activeInHierarchy` and the owning `MenuPage`, not just the object name or `activeSelf`.
 - **Old scenes not in the build**: `Assets/Scenes/Test.unity`, `Assets/Scenes/Old/*`, `_Level.unity` are
   not in `EditorBuildSettings` and may still use the legacy `StandaloneInputModule`; don't use them for
   verification and don't "fix" them unless asked.

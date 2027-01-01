@@ -20,6 +20,7 @@ Unity 6 project. This file is read by coding agents. Keep it short and factual; 
 - Balance data lives in ScriptableObjects in `Assets/Settings` (`DifficultySO`, `LevelSettingsSO` including its difficulty overrides, `CharacterSetSO`). Prefer editing SO values/assets over hardcoding constants.
 - Units, enemies and collectables are in `Assets/Units`; collectable effects are `CollectableEffect` subclasses under `Assets/Units/Collectable/Effects`.
 - UI is in `Assets/UI` (TextMeshPro, DOTween transitions, `TextInterpolator` subclasses).
+- Menu pages (`Assets/UI/MenuPage.cs`) own EventSystem selection: `Disable()` clears selection and marks the page `IsDisabling` so outgoing controls can’t be submitted or restored during transitions; transition completion only selects if the page is active and has no valid selection inside it. Keep this ownership when adding/changing menu pages.
 - Gameplay typing input is the legacy `UnityEngine.UI.InputField` on the Player prefab, driven by `PlayerTypingMovement` (UI/menu text uses `TMP_InputField`). All EventSystems in build scenes use `InputSystemUIInputModule`. Attack/pause use Input Actions from `Assets/Player/PlayerInput.inputactions`; its generated wrapper `PlayerInput.cs` must not be hand-edited. A few legacy `UnityEngine.Input` calls remain in `GameTextInput.cs` for sound gating only.
 - Project Settings → Active Input Handling is **Both**. Gameplay input must use the Input System: Unity Pipeline's simulated input cannot drive legacy `UnityEngine.Input`.
 
@@ -41,6 +42,7 @@ The `unity` CLI (`com.unity.pipeline` 1.2.0) drives a running Unity Editor. **Ru
 - `[MethodReload]` can hot-swap a method body in Play Mode for quick balance tweaks; the method must be tagged and recompiled *before* entering Play Mode (see the `unity-pipeline` skill).
 - A `dotnet build` or Visual Studio build is not authoritative — Unity's compile (step 3) is.
 - Do not commit unless asked.
+- Commit messages start with the related Jira key when there is one, e.g. `TG-36: Make menu selection deterministic across page transitions`; omit the prefix only when no ticket applies.
 
 ## Definition of done
 
